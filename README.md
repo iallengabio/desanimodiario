@@ -1,50 +1,79 @@
-# Welcome to your Expo app 👋
+# Desânimo Diário 😞
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo de demonstração desenvolvido em React Native + Expo para exibir frases "desmotivacionais" com um toque de humor. O objetivo é ilustrar o processo de publicação na Google Play Store.
 
-## Get started
+## 🧱 Arquitetura: MVVM Sofisticado
 
-1. Install dependencies
+A aplicação segue rigorosamente os princípios de Clean Architecture e SOLID, dividida em camadas com responsabilidades únicas e fluxo de dependência unidirecional.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+### Fluxo de Dependência
+```
+View → ViewModel → Use Cases → Domínio (← Infra injetada)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Camadas
 
-## Learn more
+1.  **View** (`src/view`): Componentes React Native e telas. Responsável apenas pela renderização. Não contém lógica de negócio.
+2.  **ViewModel** (`src/viewmodel`): Hooks que gerenciam o estado da View e interagem com os Use Cases.
+3.  **Use Cases** (`src/usecase`): Contém as regras de negócio puras (ex: obter frase aleatória, compartilhar).
+4.  **Domínio** (`src/model`): Entidades e Interfaces (Contratos) do sistema.
+5.  **Infraestrutura** (`src/infra`): Implementações concretas das interfaces (Repositórios em memória, Serviços de compartilhamento Expo).
+6.  **Injeção de Dependência** (`src/di`): Container responsável por resolver as dependências e injetar as implementações corretas.
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📂 Estrutura de Pastas
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+src
+├── app                  # Rotas (Expo Router)
+│   ├── _layout.tsx
+│   └── index.tsx
+│
+├── di                   # Injeção de Dependências
+│   └── container.ts
+│
+├── infra                # Implementações Concretas
+│   ├── data
+│   │   └── quotesData.ts
+│   ├── repositories
+│   │   └── InMemoryQuoteRepository.ts
+│   └── services
+│       └── ExpoShareService.ts
+│
+├── model                # Domínio (Entidades e Interfaces)
+│   ├── entities
+│   │   └── Quote.ts
+│   ├── repositories
+│   │   └── IQuoteRepository.ts
+│   └── services
+│       └── IShareService.ts
+│
+├── usecase              # Regras de Negócio
+│   ├── GetRandomQuoteUseCase.ts
+│   └── ShareQuoteUseCase.ts
+│
+├── view                 # Interface do Usuário
+│   ├── components
+│   │   └── QuoteCard.tsx
+│   └── screens
+│       └── HomeScreen.tsx
+│
+└── viewmodel            # Gerenciamento de Estado
+    └── useHomeViewModel.ts
+```
 
-## Join the community
+## ✨ Funcionalidades
 
-Join our community of developers creating universal apps.
+- **Frases Aleatórias**: Exibe frases pessimistas com cores pastel aleatórias.
+- **Avanço Automático**: As frases mudam a cada 10 segundos.
+- **Navegação Manual**:
+  - Deslize para a **Esquerda**: Próxima frase.
+  - Deslize para a **Direita**: Frase anterior (histórico).
+- **Compartilhamento**: Gera uma imagem da frase atual e compartilha via WhatsApp, Instagram, etc.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🚀 Tecnologias
+
+- React Native (Expo)
+- TypeScript
+- React Native Gesture Handler (Gestos)
+- React Native Reanimated (Animações)
+- Expo Sharing & View Shot (Compartilhamento)
